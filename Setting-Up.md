@@ -1,0 +1,83 @@
+# Setting Up omsCompanion
+
+This guide covers system requirements, installation, starting the application, and navigating the system tray interface.
+
+---
+
+## System Requirements
+
+- **Java Runtime Environment (JRE) / JDK**: Version 17 or higher is required.
+- **Operating System**: Windows, Linux, or macOS with desktop environment support (JavaFX / System Tray).
+
+---
+
+## Installation & First Run
+
+1. Download the latest release `.zip` or `.jar` from the [omsCompanion Releases](https://github.com/stud0709/oms_companion/releases) page.
+2. Extract the archive into a dedicated directory (for example, inside your user directory: `C:\Users\<username>\omscompanion` or `~/omscompanion`).
+
+### Launch Options
+
+Depending on your environment, choose one of the following methods to start *omsCompanion*:
+
+- **Direct Jar Execution**:
+  If Java 17+ is associated with `.jar` files on your system, simply double-click `omscompanion.jar`.
+
+- **Command Line / Batch Script (`oms.cmd`)**:
+  If Java is available in your system `PATH`:
+  ```cmd
+  java -jar omscompanion.jar
+  ```
+
+- **Custom Java Path (`omscompanion.cmd`)**:
+  If you have multiple Java versions installed or Java is not on your `PATH`, specify the full binary path:
+  ```cmd
+  "C:\Program Files\Java\jdk-17\bin\java" -jar omscompanion.jar
+  ```
+
+- **Silent / Background Execution (No Console Window)**:
+  To launch omsCompanion without keeping a command prompt window open on Windows, use `javaw`:
+  ```cmd
+  start javaw -jar omscompanion.jar
+  ```
+
+---
+
+## System Tray Integration
+
+After launch, *omsCompanion* runs quietly in your **system tray** (notification area).
+
+### Tray Icon Interactions
+
+- **Double-Click (Left Mouse Button)**:
+  Triggers clipboard processing:
+  - If the clipboard contains plain text, it prompts to **encrypt** it with a chosen public key.
+  - If the clipboard contains encrypted text (prefixed with `oms00_`), it opens the **QR Code Pop-up** sequence for scanning with OneMoreSecret.
+  - If the clipboard contains files, it initiates **file encryption** or **file decryption**.
+
+- **Right-Click (Context Menu)**:
+  Provides access to all application modules and settings:
+  - **Cryptography**: Generate new private keys, open the public keys folder, import public keys.
+  - **Monitor Clipboard**: Toggle automatic background monitoring for encrypted payloads.
+  - **FileSync**: Open the encrypted folder mirror manager.
+  - **Nostr Pairing...**: Connect or disconnect pairing with your smartphone via Nostr relays.
+  - **Password Generator**: Open the random password generator utility.
+  - **Exit**: Safely terminate omsCompanion.
+
+---
+
+## Configuration & Storage
+
+*omsCompanion* creates an `omscompanion.properties` file in its working directory to persist preferences, such as:
+- Preferred Nostr relay list (`nostr_relays`)
+- Request timeout settings (`request_timeout_s`)
+- Default encryption keys and clipboard monitoring preferences
+
+Public keys used for encryption are stored in the `./public` subfolder.
+
+---
+
+## Disclaimer
+
+> [!NOTE]
+> *omsCompanion* is provided under the Apache 2.0 License. Always ensure you keep secure physical or printed backups of your private master keys generated during setup.
