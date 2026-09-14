@@ -24,7 +24,7 @@ Files cannot be encrypted directly with RSA due to size constraints. Instead, *o
    - **Multiple Files**: You will be prompted to select a destination directory where all `.oms00` files will be saved.
 
 > [!TIP]
-> For continuous, automated directory mirroring and backup encryption, see the **[[FileSync|FileSync]]** utility.
+> For continuous, automated directory mirroring and backup encryption, see the **[FileSync](FileSync)** utility.
 
 ---
 
@@ -63,6 +63,6 @@ Because files are decrypted on your PC but the RSA private key never leaves your
 
 ## High-Speed Decryption via Nostr Pairing
 
-When paired with your phone via **[[Nostr-Connection|Nostr Connection]]**, you do not need to scan QR codes or type key responses manually:
+When paired with your phone via **[Nostr Connection](Nostr-Connection)**, you do not need to scan QR codes or type key responses manually:
 - The key request and key response are exchanged automatically via encrypted Nostr relay events in sub-second time.
 - File decryption completes instantly while maintaining end-to-end security.

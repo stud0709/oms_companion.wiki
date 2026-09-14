@@ -22,12 +22,12 @@ Welcome to the **omsCompanion** documentation!
 
 | Guide | Description |
 | :--- | :--- |
-| **[[Setting-Up|Setting Up]]** | System requirements (Java 17+), launch configurations, background operation, and tray menu basics. |
-| **[[Key-Management|Key Management]]** | Generating RSA master keys, backup HTML documents, phone import sequences, and managing public keys. |
-| **[[Passwords-and-TOTP|Passwords & TOTP]]** | Encrypting clipboard data, decrypting secrets via QR popups, GIF generation, and password generation. |
-| **[[File-Encryption-and-Decryption|File Encryption & Decryption]]** | Encrypting files (`.oms00`), air-gap file decryption architecture with single-use transport keys. |
-| **[[FileSync|FileSync]]** | Setting up encrypted directory mirrors, profile controls, inclusion/exclusion wildcard rules, and status monitoring. |
-| **[[Nostr-Connection|Nostr Connection]]** | Pairing omsCompanion with OneMoreSecret over Nostr relays for fast, automated encrypted communication. |
+| **[Setting Up](Setting-Up)** | System requirements (Java 17+), launch configurations, background operation, and tray menu basics. |
+| **[Key Management](Key-Management)** | Generating RSA master keys, backup HTML documents, phone import sequences, and managing public keys. |
+| **[Passwords & TOTP](Passwords-and-TOTP)** | Encrypting clipboard data, decrypting secrets via QR popups, GIF generation, and password generation. |
+| **[File Encryption & Decryption](File-Encryption-and-Decryption)** | Encrypting files (`.oms00`), air-gap file decryption architecture with single-use transport keys. |
+| **[FileSync](FileSync)** | Setting up encrypted directory mirrors, profile controls, inclusion/exclusion wildcard rules, and status monitoring. |
+| **[Nostr Connection](Nostr-Connection)** | Pairing omsCompanion with OneMoreSecret over Nostr relays for fast, automated encrypted communication. |
 
 ---
 

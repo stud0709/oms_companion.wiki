@@ -1,12 +1,12 @@
-### [[Home|omsCompanion Wiki]]
+### [omsCompanion Wiki](Home)
 
-- **[[Home|Home]]**
-- **[[Setting-Up|Setting Up]]**
-- **[[Key-Management|Key Management]]**
-- **[[Passwords-and-TOTP|Passwords & TOTP]]**
-- **[[File-Encryption-and-Decryption|File Encryption & Decryption]]**
-- **[[FileSync|FileSync]]**
-- **[[Nostr-Connection|Nostr Connection]]**
+- **[Home](Home)**
+- **[Setting Up](Setting-Up)**
+- **[Key Management](Key-Management)**
+- **[Passwords & TOTP](Passwords-and-TOTP)**
+- **[File Encryption & Decryption](File-Encryption-and-Decryption)**
+- **[FileSync](FileSync)**
+- **[Nostr Connection](Nostr-Connection)**
 
 ---
 - **[OneMoreSecret App](https://github.com/stud0709/OneMoreSecret)**
