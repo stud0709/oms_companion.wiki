@@ -12,3 +12,5 @@
 - **[OneMoreSecret App](https://github.com/stud0709/OneMoreSecret)**
 - **[omsCompanion Repo](https://github.com/stud0709/oms_companion)**
 - **[Report an Issue](https://github.com/stud0709/oms_companion/issues)**
+
+- **[OMS v1 Transition](Protocol-Transition)**

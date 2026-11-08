@@ -1,85 +1,29 @@
 # Nostr Connection & Device Pairing
 
-**Nostr Connection** connects *omsCompanion* on your desktop PC with the *OneMoreSecret* app on your smartphone over decentralized Nostr relays, enabling seamless, zero-configuration cryptographic data exchange across any network.
+Nostr pairing sends secrets and key requests between omsCompanion and OneMoreSecret through WebSocket relays.
 
-Once paired, cryptographic requests (such as requesting the AES key for file decryption) are dispatched as Nostr events over the relay pool instead of the QR code sequence you are familiar with.
+## Pairing
 
----
+1. Right-click the system tray icon and choose **Nostr Pairing → Connect**.
+2. Select the request timeout and relay URLs, then click **Start**.
+3. Scan and decrypt the QR sequence with the updated OneMoreSecret app.
+4. Compare the displayed topic prefixes and accept pairing.
+5. The encrypted acknowledgment closes the QR dialog and the tray menu shows the active pairing.
 
-## Why Nostr?
+[[/images/nostr_pairing.png|alt=Nostr pairing configuration]]
 
-Traditional local network pairing required both your PC and phone to reside on the same Wi-Fi subnet without firewall barriers. Nostr pairing leverages lightweight, decentralized WebSocket relays to provide:
+## Daily use and disconnection
 
-- 🌐 **Global Reach**: Works across cellular 4G/5G, corporate networks, guest Wi-Fi, and VPNs without configuration.
-- 🔒 **End-to-End Security**: Payloads exchanged over relays are protected using asymmetric cryptography. Relays act solely as blind message routers and cannot inspect the contents.
-- ⚡ **Instant Response**: File decryption keys and cryptographic requests are transferred in milliseconds without manual camera scanning or keyboard typing.
-- 🛡️ **Ephemeral & Private**: Each pairing session generates a single-use Schnorr keypair (BIP-340) and a randomized 32-byte session topic hex.
+Copy a `.oms` or legacy `.oms00` file and start decryption as usual. With pairing active, the key exchange goes over Nostr; authorize the request on your phone. Password and OTP workflows also use the paired transport.
 
----
+Select **Nostr Pairing → Disconnect** to close the connection, or tap **Clear** beside the phone's pairing badge. Companion keeps no resumable pairing across process restarts; pair again after exiting.
 
-## Pairing Procedure
+## Transport and compatibility
 
-### Step 1: Open Nostr Pairing in omsCompanion
+Pairing is an RSA-encrypted application-10 envelope containing a random topic, 256-bit PSK, transport version, relay list, request timeout and session cleanup TTL. A configured RSA public key is required. Update both peers and recreate old pairings. OneMoreSecret sends one encrypted `paired` acknowledgment; there is no ping/pong handshake.
 
-Right-click the *omsCompanion* system tray icon and select **Nostr Pairing... &rarr; Connect**.
+Kind-25000 events carry PSK-encrypted, versioned payloads. AES-GCM authenticates the topic, signed sender public key and timestamp. Event signatures are checked, and the accepted timestamp window is now−60 through now+30 seconds. Authenticated UUID message IDs prevent duplicate operations. Key responses must match a pending request; a raw paired AES key is accepted only inside authenticated transport for that request. Secret messages remain RSA-encrypted inside the transport.
 
-[[/images/nostr_pairing.png|alt=Nostr Pairing Configuration Dialog]]
+The default request timeout is 120 seconds. The separate 24-hour session expiry clears stale pairings on use/resume; it is a convenience feature. Android and the PWA persist replay state before dispatch; Companion holds it for the lifetime of its active pairing. Relays can observe topics, timing and signed sender keys, and can delay or drop delivery.
 
-- **Request Timeout (seconds)**: Duration *omsCompanion* will wait for a response from the phone before timing out (default: 120s).
-- **Relay URLs**: List of WebSocket relay endpoints used for message exchange.
-  - *Default Relays*:
-    - `wss://relay.damus.io`
-    - `wss://nos.lol`
-    - `wss://relay.snort.social`
-    - `wss://nostr.mom`
-  - You can add private or custom relays and click **Reset to Defaults** if needed.
-
----
-
-### Step 2: Display Pairing Prompt
-
-Click **Start** in the dialog. *omsCompanion* connects to the relay pool, subscribes to the session topic, and displays the **Nostr Pairing QR Code Sequence** and the Nostr topic prefix (a part of the unique ID of the communication channel being established between *omsCompanion* and your phone).
-
----
-
-### Step 3: Scan with OneMoreSecret
-
-1. Open the *OneMoreSecret* app on your phone, scan the pairing code and decrypt handshake data.
-2. Make sure the prefix matches. Accept pairing.
-
-[[/images/nostr_pairing_1.png|alt=Scanning Pairing Code]]
-
-3. OneMoreSecret parses the topic and relay list, connects to the relay pool, and transmits a `ping` handshake event.
-4. *omsCompanion* receives the ping, sends a `pong` reply, and automatically closes the QR dialog.
-5. The tray menu updates to display: **Nostr Pairing ✓**.
-6. OneMoreSecret displays the Nostr pairing badge:
-
-[[/images/nostr_pairing_2.png|alt=Pairing Active]]
-
----
-
-## Daily Operation with Nostr Pairing
-
-With pairing active, optical QR scanning is bypassed in favor of encrypted relay communication. *OneMoreSecret* receives the event in the background and shows the fingerprint dialog.
-
-- **File Decryption**: When you decrypt a `.oms00` file, *omsCompanion* transmits the key request over Nostr. *OneMoreSecret* receives the event in the background, shows the fingerprint dialog and sends the response containing the file key back via Nostr within a second.
-- **Passwords & Tokens**: The follow-up procedure remains exactly the same.
-
----
-
-## Disconnecting & Session Management
-
-- **Manual Disconnect**: Right-click the tray icon and select **Nostr Pairing... &rarr; Disconnect**. *omsCompanion* broadcasts a disconnect event and closes all WebSocket connections.
-- **Automatic Cleanup**: When *omsCompanion* exits, the active session is terminated automatically.
-- **Disconnect in OneMoreSecret**: Tap `Clear` to the right of the Nostr badge.
-- **Reconnecting**: Simply repeat the pairing procedure at any time to establish a new session.
-
----
-
-## Troubleshooting & Best Practices
-
-| Issue | Solution |
-| :--- | :--- |
-| **Relay Connection Timeout** | Verify your internet connection. If certain relays are blocked in your network, add custom relays in the pairing configuration dialog. |
-| **Pairing Drops After Reopening App** | Pairing sessions are deliberately ephemeral for maximum security. Re-pair your devices when starting a new session. |
-| **Firewall / Proxy Restrictions** | Ensure outbound WebSocket (`wss://` port 443) connections are allowed in your local environment. |
+See the [wire specification](https://github.com/stud0709/OneMoreSecret/blob/master/docs/protocol-v1.md) and [OMS v1 transition](Protocol-Transition).

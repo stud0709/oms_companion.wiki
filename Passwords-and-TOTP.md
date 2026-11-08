@@ -18,7 +18,7 @@ Whenever you want to encrypt a password, TOTP secret URI (`otpauth://...`), or p
 
 - **Public Key Selection**: Choose which public key to use. Selecting **Default** remembers this key for future operations.
 - **Output Formats**:
-  - **Clipboard Text (`oms00_...`)**: Copies the ciphertext directly back to your clipboard.
+  - **Encrypted text (bare OMS v1 Base64)**: Copies the ciphertext directly back to your clipboard.
   - **Animated GIF File (`.gif`)**: Generates an animated `.gif` containing the multi-frame QR sequence.
   - **Base64 Data URI**: Generates `data:image/gif;base64,...` format suitable for embedding inside Markdown notes, HTML files, or documentation.
 
@@ -33,8 +33,8 @@ By default, *omsCompanion* continuously monitors the clipboard for encrypted dat
 
 ### Decryption Workflow
 
-1. Copy any `oms00_` formatted ciphertext on your PC (from a document, password manager, or note).
-2. *omsCompanion* detects the ciphertext, clears the clipboard for security, and displays the **QR Code Pop-up**:
+1. Copy OMS v1 Base64 or legacy `oms00_` ciphertext on your PC (from a document, password manager, or note).
+2. *omsCompanion* detects the ciphertext and displays the **QR Code Pop-up**:
 
 [[/images/QR_pop_up.png|alt=QR pop-up]]
 
@@ -65,3 +65,7 @@ Open the generator from the tray menu: **Password Generator**.
 - **Length Slider**: Adjust password length from short PINs to long passphrases.
 - **Interactive Editing**: You can manually adjust the generated password directly in the preview box.
 - **Direct Encryption**: Click the encryption action to encrypt the result with your chosen public key and copy it straight to your clipboard.
+
+## Current text format
+
+New clipboard/QR ciphertext is bare Base64 whose decoded bytes begin with `%OMS-` and version 1. The `oms00_` notation in older examples denotes legacy artifacts, which remain readable. Existing stored secrets need no conversion. See [OMS v1 transition](Protocol-Transition).

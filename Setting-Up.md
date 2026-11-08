@@ -52,7 +52,7 @@ After launch, *omsCompanion* runs quietly in your **system tray** (notification 
 - **Double-Click (Left Mouse Button)**:
   Triggers clipboard processing:
   - If the clipboard contains plain text, it prompts to **encrypt** it with a chosen public key.
-  - If the clipboard contains encrypted text (prefixed with `oms00_`), it opens the **QR Code Pop-up** sequence for scanning with OneMoreSecret.
+  - If the clipboard contains encrypted text (decoded `%OMS-` marker or legacy `oms00_` prefix), it opens the **QR Code Pop-up** sequence for scanning with OneMoreSecret.
   - If the clipboard contains files, it initiates **file encryption** or **file decryption**.
 
 - **Right-Click (Context Menu)**:
@@ -81,3 +81,5 @@ Public keys used for encryption are stored in the `./public` subfolder.
 
 > [!NOTE]
 > *omsCompanion* is provided under the Apache 2.0 License. Always ensure you keep secure physical or printed backups of your private master keys generated during setup.
+
+Clipboard recognition accepts new bare Base64 whose decoded bytes begin with `%OMS-` and legacy `oms00_` text. Update the phone before using new output; see [OMS v1 transition](Protocol-Transition).

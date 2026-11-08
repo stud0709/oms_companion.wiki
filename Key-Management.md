@@ -53,3 +53,5 @@ The public key file (`<alias>.x.509`) will be saved in the `./public` subfolder 
 - To view, backup, or delete public keys stored on your PC, select **Cryptography &rarr; Public Key Folder** from the tray menu.
 - Any valid `.x.509` public key placed in this directory will automatically appear in omsCompanion's encryption key selectors.
 - You can mark one key as **Default** in the encryption dialog so it is pre-selected for quick operations.
+
+New backups use a v1 password envelope and a 32-bit PBKDF2 iteration count. Phone import validates the RSA pair before replacement and can recover the known historical 600000-iteration default overflow. Existing public/private keys and legacy backups stay valid. See [OMS v1 transition](Protocol-Transition).

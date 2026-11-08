@@ -1,6 +1,6 @@
 # File Encryption and Decryption
 
-*omsCompanion* enables strong, hybrid asymmetric-symmetric encryption for local files, protecting large documents, archives, and media using RSA and AES-256 (`.oms00` format).
+*omsCompanion* enables strong, hybrid asymmetric-symmetric encryption for local files, protecting large documents, archives, and media using RSA and AES-256 (`.oms` format).
 
 ---
 
@@ -9,8 +9,8 @@
 Files cannot be encrypted directly with RSA due to size constraints. Instead, *omsCompanion* utilizes a hybrid encryption scheme:
 
 1. A cryptographically secure, random **256-bit AES key** is generated for the file.
-2. The file data is encrypted using AES-GCM/CBC.
-3. The AES key is encrypted using your **RSA Master Public Key** and stored in the `.oms00` file header along with initialization vectors and metadata.
+2. The file data is encrypted using authenticated AES-256-GCM chunk records.
+3. The AES key is encrypted using your **RSA Master Public Key** and stored in the `.oms` file header along with initialization vectors and metadata.
 
 ---
 
@@ -20,8 +20,8 @@ Files cannot be encrypted directly with RSA due to size constraints. Instead, *o
 2. Double-click the *omsCompanion* system tray icon.
 3. Select your target public key from the dropdown.
 4. Output handling:
-   - **Single File**: The encrypted `.oms00` file is placed in your clipboard, ready to paste anywhere.
-   - **Multiple Files**: You will be prompted to select a destination directory where all `.oms00` files will be saved.
+   - **Single File**: The encrypted `.oms` file is placed in your clipboard, ready to paste anywhere.
+   - **Multiple Files**: You will be prompted to select a destination directory where all `.oms` files will be saved.
 
 > [!TIP]
 > For continuous, automated directory mirroring and backup encryption, see the **[FileSync](FileSync)** utility.
@@ -35,7 +35,7 @@ Because files are decrypted on your PC but the RSA private key never leaves your
 ```
 [ PC: omsCompanion ]                             [ Phone: OneMoreSecret ]
   1. Generate Ephemeral RSA Transport Keypair
-  2. Extract Encrypted AES key from .oms00
+  2. Extract Encrypted AES key from .oms
   3. Show QR sequence: (Encrypted AES key + Transport PubKey)
              ────────────── Optical QR Scan ─────────────►
                                                    4. Decrypt AES key with Master Private Key
@@ -43,12 +43,12 @@ Because files are decrypted on your PC but the RSA private key never leaves your
                                                    6. Output Key Response (Base64)
              ◄─── Auto-Type into Text Box / Nostr ────────
   7. Decrypt Key Response with Transport PrivKey
-  8. Decrypt .oms00 file on PC
+  8. Decrypt .oms file on PC
 ```
 
 ### Step-by-Step Air Gap Decryption
 
-1. Copy the encrypted `.oms00` file to your clipboard.
+1. Copy the encrypted `.oms` file to your clipboard.
 2. Double-click the *omsCompanion* system tray icon.
 3. omsCompanion displays a QR pop-up with a text entry box at the bottom:
 
@@ -66,3 +66,7 @@ Because files are decrypted on your PC but the RSA private key never leaves your
 When paired with your phone via **[Nostr Connection](Nostr-Connection)**, you do not need to scan QR codes or type key responses manually:
 - The key request and key response are exchanged automatically via encrypted Nostr relay events in sub-second time.
 - File decryption completes instantly while maintaining end-to-end security.
+
+## Compatibility and failure handling
+
+Legacy `.oms00` files remain readable, including their original CBC/GCM algorithms. New files use `%OMS-` binary framing and `.oms`; renamed v1 files are detected by their marker. New key requests include a random request ID and target-format version. Paired responses carry the AES key inside authenticated Nostr transport; QR responses wrap it for the ephemeral public key. Responses must match the pending request. Decryption uses a sibling staging file, validates the final authenticated record and atomically publishes only on success. Cancellation or corruption preserves any existing destination.

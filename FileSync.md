@@ -44,7 +44,7 @@ From left to right:
 [[/images/filesync_directories.png|alt=FileSync Directory Settings]]
 
 - **Source Directory**: The local folder containing your plaintext files.
-- **Destination Directory**: The target folder where `.oms00` encrypted files will be placed (e.g., your OneDrive, Dropbox, or Nextcloud local folder).
+- **Destination Directory**: The target folder where `.oms` encrypted files will be placed (e.g., your OneDrive, Dropbox, or Nextcloud local folder).
 
 ---
 
@@ -91,7 +91,7 @@ A typical synchronization cycle follows these steps:
 2. Select your **Encryption Public Key**.
 3. Click **Analyze Directory** (1st button): Scans the source directory and populates the file list with detected changes against stored hashes.
 4. (Optional) Adjust **Inclusion / Exclusion rules**.
-5. Click **Start Mirroring** (2nd button): Encrypts changed/new files and copies them to the destination directory, deleting obsolete mirror files.
+5. Click **Start Mirroring** (2nd button): Encrypts changed/new files, upgrades legacy-format mirrors and copies them to the destination directory, deleting obsolete mirror files.
 6. Save your profile to preserve hash states for subsequent runs.
 
 ---
@@ -104,6 +104,14 @@ The status bar provides live progress indicators:
 
 - **Error Count**: Files that failed to process (toggle to filter error items only).
 - **Deleted Files**: Count of files removed from source and purged from mirror.
-- **Unchanged Files**: Count of files with matching hashes skipped during sync.
+- **Unchanged Files**: Count of files with matching source hashes and current-format mirrors skipped during sync.
 - **Mirrored Files**: Count of new or updated files encrypted and written.
 - **Remaining Files & Size**: Live remaining queue count and total bytes.
+
+## Legacy mirrors
+
+On the first sync after upgrading, every included legacy mirror is regenerated from the plaintext source with the selected public key, even when its source checksum is unchanged. A legacy file renamed to .oms is still detected by its binary format. No decryption or phone key exchange is needed.
+
+New ciphertext is staged and atomically published as .oms; its old .oms00 copy is removed only afterward. Failure or cancellation preserves the previous copies. Unrecognized future OMS versions are reported as errors rather than overwritten with an older format.
+
+This is a one-time migration per file. Later syncs skip unchanged current-format mirrors; an interrupted run resumes without rewriting files already upgraded and matched by the saved source checksum. Changing the selected RSA recipient or source contents still triggers encryption as usual. Keep any independent historical backups outside the managed mirror directory.
