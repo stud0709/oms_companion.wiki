@@ -7,7 +7,7 @@ This guide covers system requirements, installation, starting the application, a
 ## System Requirements
 
 - **Java Runtime Environment (JRE) / JDK**: Version 17 or higher is required.
-- **Operating System**: Windows, Linux, or macOS with desktop environment support (JavaFX / System Tray).
+- **Operating System**: Windows, Linux, or macOS. Desktop mode requires a graphical environment (JavaFX / System Tray); CLI encryption runs without a desktop UI.
 
 ---
 
@@ -42,6 +42,14 @@ Depending on your environment, choose one of the following methods to start *oms
   ```
 
 ---
+
+## One-shot CLI encryption
+
+Requires a build containing the CLI feature; the previously published v1.1 binaries do not include it.
+
+Run `java -jar omscompanion.jar encrypt --key "My key" "C:\Documents\report.pdf"` to create `C:\Documents\report.pdf.oms` and exit. This mode needs no desktop UI and can run alongside the tray application. It does not touch the clipboard, desktop preferences, temporary files, remote-action listener, or Nostr connections.
+
+Keys default to the current directory's `public` folder. Use `--key-dir "C:\path\to\omscompanion\public"` when running from another directory, `--output "C:\Backups\report.oms"` to choose the destination, and `--force` to replace an existing output. The source and public key cannot be overwritten. `oms.cmd` forwards these arguments too. Run `java -jar omscompanion.jar --help` for usage. Exit codes: 0 success/help, 1 file/encryption error, 2 invalid arguments.
 
 ## System Tray Integration
 

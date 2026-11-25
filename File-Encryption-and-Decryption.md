@@ -28,6 +28,19 @@ Files cannot be encrypted directly with RSA due to size constraints. Instead, *o
 
 ---
 
+## Encrypting from scripts or a terminal
+
+Requires a build containing the CLI feature; the previously published v1.1 binaries do not include it.
+
+```cmd
+java -jar omscompanion.jar encrypt --key "My key" "C:\Documents\report.pdf"
+java -jar omscompanion.jar encrypt --key "My key" --output "C:\Backups\report.oms" "C:\Documents\report.pdf"
+```
+
+The first command produces `report.pdf.oms` next to the source. Use an imported key alias, with or without its `.x.509` suffix. Keys are read from `./public`; `--key-dir` selects another key folder. Add `--force` to replace an existing output; the input and key file are always protected from replacement. Encryption streams into an encrypted staging file, then publishes the completed file. The plaintext source is retained. Output uses the same OMS v1 file format as desktop encryption and can be decrypted using the workflows below.
+
+This command exits after encryption without starting the UI, clipboard watcher, remote execution listener, or Nostr. It prints the destination on success and errors to stderr. Exit codes are 0 (success/help), 1 (file or encryption failure), and 2 (invalid arguments). `java -jar omscompanion.jar --help` lists all options; `oms.cmd` also forwards command-line arguments.
+
 ## Decrypting Files Over The Air Gap
 
 Because files are decrypted on your PC but the RSA private key never leaves your phone, *omsCompanion* uses an ephemeral **Transport Key Pair** mechanism:
